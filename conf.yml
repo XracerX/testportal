@@ -1,0 +1,37 @@
+---
+# Dashy Configuration
+# For more info, see: https://dashy.to/docs/configuring
+
+pageInfo:
+  title: System Dashboard
+  description: "Single pane of glass for system monitoring"
+
+appConfig:
+  theme: colorful
+  layout: auto
+
+sections:
+  - name: System Status
+    icon: fas fa-tachometer-alt
+    widgets:
+      - type: gl-cpu-usage
+        label: CPU Usage
+        useProxy: true
+        options:
+          url: http://glances:61208
+      - type: gl-mem-usage
+        label: Memory Usage
+        useProxy: true
+        options:
+          url: http://glances:61208
+      - type: gl-load-average
+        label: System Load
+        useProxy: true
+        options:
+          url: http://glances:61208
+    items:
+      - title: Glances Web UI
+        description: Full monitoring dashboard
+        icon: fas fa-external-link-alt
+        url: http://localhost:61208
+        target: newtab
