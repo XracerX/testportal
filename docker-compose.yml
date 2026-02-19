@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  dashy:
+    image: lissy93/dashy:latest
+    container_name: dashy
+    # Dashy's default port is 8080
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./conf.yml:/app/user-data/conf.yml
+    environment:
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - dashboard-net
+
+  glances:
+    image: nicolargo/glances:latest
+    container_name: glances
+    environment:
+      - GLANCES_OPT=-w
+    ports:
+      - "61208:61208"
+    # pid: host allows Glances to see processes on the host
+    pid: host
+    restart: unless-stopped
+    networks:
+      - dashboard-net
+    # Optional: mount the docker/podman socket to see container stats
+    # volumes:
+    #   - /var/run/docker.sock:/var/run/docker.sock:ro
+
+networks:
+  dashboard-net:
+    driver: bridge
